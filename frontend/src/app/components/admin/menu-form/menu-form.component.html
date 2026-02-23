@@ -1,0 +1,48 @@
+<div class="form-card">
+    <h3>{{ editItem ? 'Update Menu Item' : 'Add New Menu Item' }}</h3>
+
+    <form [formGroup]="menuForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" formControlName="name" placeholder="e.g. Paneer Tikka">
+                <small class="error" *ngIf="menuForm.get('name')?.touched && menuForm.get('name')?.invalid">Name is
+                    required</small>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select formControlName="category">
+                    <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" formControlName="price" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="text" formControlName="imageUrl" placeholder="https://...">
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Description</label>
+            <textarea formControlName="description" rows="3" placeholder="Tell us about this dish..."></textarea>
+        </div>
+
+        <div class="form-checkbox">
+            <input type="checkbox" id="available" formControlName="available">
+            <label for="available">Available in menu</label>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="onCancel()" *ngIf="editItem">Cancel</button>
+            <button type="submit" class="btn-primary" [disabled]="menuForm.invalid || isSubmitting">
+                {{ isSubmitting ? 'Saving...' : (editItem ? 'Update Item' : 'Add to Menu') }}
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="container nav-content">
+    <div class="logo">
+      <span class="logo-text">BHOJAN</span>
+      <span class="logo-sub">DELIGHTS</span>
+    </div>
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a *ngIf="auth.isLoggedIn()" routerLink="/admin" routerLinkActive="active">Manage Menu</a>
+      <a *ngIf="auth.isAdmin()" routerLink="/admin/users" routerLinkActive="active">Manage Users</a>
+      <a *ngIf="!auth.isLoggedIn()" routerLink="/login" routerLinkActive="active">Login</a>
+      <a *ngIf="auth.isLoggedIn()" (click)="onLogout()" class="logout-link">Logout</a>
+    </nav>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 Bhojan Delights. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+<div class="search-container">
+    <div class="search-box">
+        <input type="text" [(ngModel)]="searchQuery" (input)="onSearch()" placeholder="Search menu items to update..."
+            class="search-input">
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="results-dropdown" *ngIf="searchResults.length > 0">
+        <div class="result-item" *ngFor="let item of searchResults" (click)="selectItem(item)">
+            <div class="result-info">
+                <span class="result-name">{{ item.name }}</span>
+                <span class="result-category">{{ item.category }}</span>
+            </div>
+            <span class="result-price">₹{{ item.price }}</span>
+        </div>
+    </div>
+
+    <div class="no-results" *ngIf="searchQuery && !isSearching && searchResults.length === 0">
+        No items found. You can add a new one below.
+    </div>
+</div>

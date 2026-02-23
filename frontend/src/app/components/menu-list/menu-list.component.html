@@ -1,0 +1,45 @@
+<div class="menu-hero">
+    <div class="container hero-content">
+        <h1>Our Menu</h1>
+        <p>Authentic Indian flavors, crafted with passion.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="category-filter">
+        <button *ngFor="let cat of categories" [class.active]="activeCategory === cat" (click)="filterByCategory(cat)">
+            {{ cat }}
+        </button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+        <div class="loader"></div>
+        <p>Preparing the kitchen...</p>
+    </div>
+
+    <div class="menu-grid" [@listAnimation]="filteredItems.length" *ngIf="!loading">
+        <div class="menu-card" *ngFor="let item of filteredItems">
+            <div class="card-image"
+                [style.backgroundImage]="item.imageUrl ? 'url('+item.imageUrl+')' : 'url(assets/placeholder-food.jpg)'">
+                <span class="category-badge">{{ item.category }}</span>
+            </div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>{{ item.name }}</h3>
+                    <span class="price">₹{{ item.price }}</span>
+                </div>
+                <p class="description">{{ item.description }}</p>
+                <div class="card-footer">
+                    <span class="status" [class.unavailable]="!item.available">
+                        {{ item.available ? '● Available' : '○ Sold Out' }}
+                    </span>
+                    <button class="btn-ripple" *ngIf="item.available">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && filteredItems.length === 0">
+        <p>No items found in this category.</p>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="container admin-container">
+    <header class="admin-header">
+        <h1>Menu Management</h1>
+        <p>Manage your restaurant's delights</p>
+    </header>
+
+    <section class="admin-section">
+        <div class="search-panel">
+            <app-menu-search (itemSelected)="onItemSelected($event)"></app-menu-search>
+        </div>
+
+        <div class="form-panel">
+            <app-menu-form [editItem]="selectedItem" (formSaved)="onFormSaved()" (cancelEdit)="onCancel()">
+            </app-menu-form>
+        </div>
+    </section>
+</div>
